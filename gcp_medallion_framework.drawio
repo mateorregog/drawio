@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="GCP Medallion Framework" id="medallion1">
+    <mxGraphModel dx="1080" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Landing Zone -->
+        <mxCell id="lz" value="Landing Zone (GCS)" style="shape=folder;fillColor=#d9eaf7;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="140" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Bronze -->
+        <mxCell id="bronze" value="Bronze (BigQuery)" style="shape=rectangle;fillColor=#c6e2ff;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="240" y="220" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Silver -->
+        <mxCell id="silver" value="Silver (BigQuery)" style="shape=rectangle;fillColor=#a7d9a8;strokeColor=#3d8b3d;" vertex="1" parent="1">
+          <mxGeometry x="460" y="220" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Gold -->
+        <mxCell id="gold" value="Gold (BigQuery)" style="shape=rectangle;fillColor=#ffe28a;strokeColor=#d6a100;" vertex="1" parent="1">
+          <mxGeometry x="680" y="220" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Quality & Logs -->
+        <mxCell id="dq" value="Data Quality & Logs (meta datasets)" style="shape=note;fillColor=#f2d7d5;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="240" y="80" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Governance -->
+        <mxCell id="gov" value="Governance &amp; Catalog (Dataplex, Catalog)" style="shape=hexagon;fillColor=#e8daef;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="500" y="80" width="240" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Orchestration -->
+        <mxCell id="orch" value="Orchestration (Dataform, Composer)" style="shape=ellipse;fillColor=#d5f5e3;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="400" y="380" width="220" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="endArrow=block;" edge="1" parent="1" source="lz" target="bronze">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;" edge="1" parent="1" source="bronze" target="silver">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block;" edge="1" parent="1" source="silver" target="gold">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Dashed edges for meta -->
+        <mxCell id="e4" style="dashed=1;" edge="1" parent="1" source="dq" target="bronze">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="dashed=1;" edge="1" parent="1" source="dq" target="silver">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="dashed=1;" edge="1" parent="1" source="dq" target="gold">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e7" style="dashed=1;" edge="1" parent="1" source="gov" target="bronze">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" style="dashed=1;" edge="1" parent="1" source="gov" target="silver">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" style="dashed=1;" edge="1" parent="1" source="gov" target="gold">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e10" style="dashed=1;" edge="1" parent="1" source="orch" target="bronze">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" style="dashed=1;" edge="1" parent="1" source="orch" target="silver">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" style="dashed=1;" edge="1" parent="1" source="orch" target="gold">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e13" style="dashed=1;" edge="1" parent="1" source="orch" target="lz">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
